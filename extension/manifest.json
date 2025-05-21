@@ -1,0 +1,86 @@
+{
+  "manifest_version": 3,
+  "name": "Side Panel AI",
+  "version": "0.1.0",
+  "description": "AI chat in the Zen sidebar, keyboard-first. Works with any OpenAI-compatible API.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "side-panel-ai@zen.local"
+    }
+  },
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  },
+  "permissions": [
+    "nativeMessaging",
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'"
+  },
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "keys.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "sidebar_action": {
+    "default_title": "Side Panel AI",
+    "default_panel": "sidebar/sidebar.html",
+    "default_icon": "icons/icon.svg",
+    "open_at_install": false
+  },
+  "commands": {
+    "open-thread": {
+      "suggested_key": {
+        "default": "Alt+K"
+      },
+      "description": "Open the thread (quotes the selected text in a new thread)"
+    },
+    "pick-model": {
+      "suggested_key": {
+        "default": "Ctrl+Alt+M",
+        "mac": "MacCtrl+Alt+M"
+      },
+      "description": "Choose a model"
+    },
+    "toggle-sidebar": {
+      "suggested_key": {
+        "default": "Alt+E"
+      },
+      "description": "Show or hide the sidebar"
+    }
+  },
+  "experiment_apis": {
+    "sidebarFocus": {
+      "schema": "experiments/schema.json",
+      "parent": {
+        "scopes": [
+          "addon_parent"
+        ],
+        "script": "experiments/sidebar_focus.js",
+        "paths": [
+          [
+            "sidebarFocus"
+          ]
+        ]
+      }
+    }
+  }
+}

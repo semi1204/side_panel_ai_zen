@@ -1,0 +1,26 @@
+[
+  {
+    "namespace": "sidebarFocus",
+    "description": "Open, toggle and focus this extension's sidebar.",
+    "functions": [
+      {
+        "name": "focus",
+        "type": "function",
+        "async": true,
+        "parameters": [{ "name": "windowId", "type": "integer" }]
+      },
+      {
+        "name": "open",
+        "type": "function",
+        "async": true,
+        "parameters": [{ "name": "windowId", "type": "integer" }]
+      },
+      {
+        "name": "toggle",
+        "type": "function",
+        "async": true,
+        "parameters": [{ "name": "windowId", "type": "integer" }]
+      }
+    ]
+  }
+]
