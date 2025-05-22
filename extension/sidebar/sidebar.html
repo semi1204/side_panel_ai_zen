@@ -1,0 +1,41 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Side Panel AI</title>
+  <link rel="stylesheet" href="sidebar.css">
+  <script src="../vendor/marked.umd.js" defer></script>
+  <script src="../vendor/purify.min.js" defer></script>
+  <script src="browser-tools.js" defer></script>
+  <script src="sidebar.js" defer></script>
+</head>
+<body>
+  <header>
+    <button id="threads-btn" title="Threads">☰</button>
+    <button id="model-btn" title="Choose model (⌃⌥M)"></button>
+    <button id="new-btn" title="New thread (⌃⌥N)">＋</button>
+  </header>
+
+  <div id="view">
+    <main id="log"></main>
+    <div id="threads" class="overlay" hidden>
+      <ul id="threads-list"></ul>
+    </div>
+    <div id="picker" class="overlay" hidden>
+      <input id="picker-filter" placeholder="Filter models" autocomplete="off">
+      <ul id="picker-list"></ul>
+    </div>
+  </div>
+
+  <footer>
+    <button id="grant" type="button" hidden>Allow reading the current page</button>
+    <div id="quote" hidden><span></span><button type="button" title="Remove quote">×</button></div>
+    <ul id="skills" hidden></ul>
+    <form id="composer">
+      <textarea id="input" rows="3" placeholder="Ask anything, or /browse to let it use this tab (Enter to send)"></textarea>
+      <button id="send" type="submit">Send</button>
+    </form>
+  </footer>
+</body>
+</html>
